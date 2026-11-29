@@ -9,3 +9,6 @@ services:
     volumes:
       # Lets Floci start real containers (Lambda, EC2) and its web console.
       - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      default:
+        gw_priority: 100
