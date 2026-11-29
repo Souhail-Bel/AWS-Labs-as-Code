@@ -16,24 +16,33 @@ The function runs inside this VPC.
 
 ## What to learn
 
-- few ideas
+- A function is: a zip, a handler name, and a role. The handler is `file.function`
+- S3 triggers need two settings: permission for S3 to invoke the function and a notifcation o nthe bucket.
+- A function that writes into the bucket it listens to triggers itself, this is why 2 buckets are needed
 
 ## Lab steps in boto3
 
 | Lab step | boto3 call |
 |---|---|
-| | |
+| Create the buckets | `s3.create_bucket` |
+| Upload an image | `s3.put_object` |
+| Create the function | `lambda.create_function` with `VpcConfig` |
+| Add the S3 trigger | `lambda.add_permission`, `s3.put_bucket_notification_configuration` |
+| Test with an S3 event | `lambda.invoke` with a hand-written event |
+| Check the thumbnail | `s3.get_object` |
+| Monitor tab: logs | `logs.filter_log_events` |
+| Monitor tab: metrics | `cloudwatch.get_metric_statistics` |
 
-Note any step that has no API equivalent and how it's replaced in notebook.
-
-Example is signing in as a user would equivalently be using that user's access keys.
-
-## Optional solution
-
-Only for labs that start empty.
-
-Mention what `solution/` declares and what it leaves to the notebook.
+In this repo we're drawing our own image and building our own zip with the handler in [`function/`](function/create_thumbnail.py) and `uv` bundles Pillow for Lambda's Linux.
 
 ## Floci notes
 
-Where Floci differs from AWS for this lab, and things the lab can't show locally.
+- Note that first invoke downloads Lambda Python runtime image which can take a bit of time
+- Since the functions run in Docker containers, `package.py` picks the matching wheel and CPU architecture
+- A function can't reach Floci at `localhost` inside its container, hence we set `LAMBDA_ENDPOINT_URL` in `.env` (check `.env.example`)
+- Floci accepts VPC settings, but doesn't route traffic
+
+## Real AWS
+
+- `make start` adds a gateway S3 endpoint to the VPC, needed otherwise a function in a VPC without an internet route won't be able to reach S3
+- `make end`, if it fails on subnet/security group, wait a bit before rerunning it. This is because a deleted VPC function can leave its network interface behind for a while
