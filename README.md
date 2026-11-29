@@ -67,7 +67,7 @@ versions.env     the Floci version this repo targets
 |---|-----|--------|
 | 01 | Amazon VPC | planned |
 | 02 | Amazon EC2 | planned |
-| 03 | AWS Lambda | planned |
+| 03 | AWS Lambda | [done](labs/03-lambda/README.md) |
 | 04 | Amazon DynamoDB | [done](labs/04-dynamodb/README.md) |
 | 05 | Amazon API Gateway | planned |
 | 06 | Amazon S3 | [done](labs/06-s3/README.md) |
