@@ -17,7 +17,7 @@ The function runs inside this VPC.
 ## What to learn
 
 - A function is: a zip, a handler name, and a role. The handler is `file.function`
-- S3 triggers need two settings: permission for S3 to invoke the function and a notifcation o nthe bucket.
+- S3 triggers need two settings: permission for S3 to invoke the function and a notifcation on the bucket.
 - A function that writes into the bucket it listens to triggers itself, this is why 2 buckets are needed
 
 ## Lab steps in boto3
@@ -37,7 +37,7 @@ In this repo we're drawing our own image and building our own zip with the handl
 
 ## Floci notes
 
-- Note that first invoke downloads Lambda Python runtime image which can take a bit of time
+- Note that the first invoke downloads Lambda Python runtime image which can take a bit of time
 - Since the functions run in Docker containers, `package.py` picks the matching wheel and CPU architecture
 - A function can't reach Floci at `localhost` inside its container, hence we set `LAMBDA_ENDPOINT_URL` in `.env` (check `.env.example`)
 - Floci accepts VPC settings, but doesn't route traffic
